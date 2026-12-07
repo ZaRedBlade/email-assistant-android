@@ -17,8 +17,11 @@ public class SmtpClient {
         plain.setSoTimeout(60000);
         plain.setKeepAlive(true);
         plain.setTcpNoDelay(true);
-        plain.connect(new java.net.InetSocketAddress("smtp.gmail.com", 465), 25000);
-        sock = (SSLSocket) f.createSocket(plain, "smtp.gmail.com", 465, true);
+        // host/port default to Gmail; the system properties are only used by the desktop test harness
+        String host = System.getProperty("ma.smtp.host", "smtp.gmail.com");
+        int port = Integer.parseInt(System.getProperty("ma.smtp.port", "465"));
+        plain.connect(new java.net.InetSocketAddress(host, port), 25000);
+        sock = (SSLSocket) f.createSocket(plain, host, port, true);
         sock.setSoTimeout(60000);
         sock.startHandshake();
         in = new BufferedReader(new InputStreamReader(sock.getInputStream(), "UTF-8"));
